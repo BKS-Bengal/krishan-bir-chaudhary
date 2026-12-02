@@ -74,10 +74,20 @@ export default function HomePage() {
         <div className="wrap">
           <Reveal className="convention-hook">
             <figure className="convention-hook-media">
-              <img
-                src={conv.invitationBanner}
-                alt={conv.invitationAlt}
-              />
+              <div className="convention-poster-pair">
+                {conv.invitationPosters.map((poster) => (
+                  <Link
+                    key={poster.id}
+                    className="convention-poster-item"
+                    href={`${conv.path}#official-poster-${poster.id}`}
+                  >
+                    <img src={poster.src} alt={poster.alt} />
+                    <span className="poster-lang-pill" lang={poster.lang}>
+                      {poster.label}
+                    </span>
+                  </Link>
+                ))}
+              </div>
               <figcaption>
                 <span lang="en">{conv.flyerCaption.en}</span>
                 <span lang="hi">{conv.flyerCaption.hi}</span>

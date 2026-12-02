@@ -806,6 +806,42 @@ h2 {
   height: auto;
 }
 
+.convention-poster-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px 10px 0;
+}
+
+.convention-poster-item {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-decoration: none;
+}
+
+.convention-poster-item img {
+  border: 1px solid var(--stroke);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.convention-poster-item:hover img {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(11, 28, 20, 0.12);
+}
+
+.poster-lang-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  background: rgba(31, 77, 56, 0.1);
+  border: 1px solid rgba(31, 77, 56, 0.22);
+  color: var(--field);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .convention-hook-media figcaption,
 .invite-flyer-captions {
   display: grid;
@@ -939,6 +975,43 @@ h2 {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.invite-banner-pair {
+  background: #f7f9f5;
+}
+
+.invite-poster-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(14px, 2.5vw, 24px);
+}
+
+.invite-poster-item {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  text-decoration: none;
+}
+
+.invite-poster-item img {
+  border: 1px solid var(--stroke);
+  background: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.invite-poster-item:hover img {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(11, 28, 20, 0.12);
+}
+
+@media (min-width: 640px) {
+  .invite-poster-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .invite-notes {

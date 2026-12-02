@@ -105,11 +105,23 @@ export default function GalleryPage() {
             <p>{nationalConvention2026.specialNote.text}</p>
             <p lang="hi">{nationalConvention2026.specialNote.textHi}</p>
           </aside>
-          <Reveal as="figure" className="invite-banner" delay={40}>
-            <img
-              src={nationalConvention2026.invitationBanner}
-              alt={nationalConvention2026.invitationAlt}
-            />
+          <Reveal as="figure" className="invite-banner invite-banner-pair" delay={40}>
+            <div className="invite-poster-pair">
+              {nationalConvention2026.invitationPosters.map((poster) => (
+                <a
+                  key={poster.id}
+                  className="invite-poster-item"
+                  href={poster.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="poster-lang-pill" lang={poster.lang}>
+                    {poster.label}
+                  </span>
+                  <img src={poster.src} alt={poster.alt} />
+                </a>
+              ))}
+            </div>
             <figcaption className="invite-flyer-captions">
               <span lang="en">{nationalConvention2026.flyerCaption.en}</span>
               <span lang="hi">{nationalConvention2026.flyerCaption.hi}</span>
