@@ -34,12 +34,12 @@ export default function HomePage() {
         <div className="hero-content wrap">
           <Link
             className="invite-blink-tab animate-rise"
-            href={`/#${conv.invitationId}`}
+            href={conv.path}
           >
             <span className="invite-blink-dot" aria-hidden="true" />
             <span className="invite-blink-label">{conv.homeHook.badge}</span>
             <span className="invite-blink-meta">
-              {conv.kicker} · Convention announcement
+              {conv.kicker} · National Convention 2026
             </span>
           </Link>
           <p className="hero-kicker animate-rise delay-1">{profile.nameHi}</p>
@@ -50,8 +50,8 @@ export default function HomePage() {
             {profile.shortTitle} · {profile.qualifications}
           </p>
           <div className="hero-actions animate-rise delay-4">
-            <Link className="btn btn-solid" href={`/#${conv.invitationId}`}>
-              Convention announcement
+            <Link className="btn btn-solid" href={conv.path}>
+              National Convention 2026
             </Link>
             <Link className="btn btn-line" href="/journey">
               Explore the journey
@@ -62,58 +62,6 @@ export default function HomePage() {
         <div className="hero-scroll" aria-hidden="true">
           <span>Scroll</span>
           <i />
-        </div>
-      </section>
-
-      <section
-        className="band convention-hook-band"
-        id={conv.invitationId}
-        tabIndex={-1}
-        aria-labelledby="convention-hook-title"
-      >
-        <div className="wrap">
-          <Reveal className="convention-hook">
-            <figure className="convention-hook-media">
-              <div className="convention-poster-pair">
-                {conv.invitationPosters.map((poster) => (
-                  <Link
-                    key={poster.id}
-                    className="convention-poster-item"
-                    href={`${conv.path}#official-poster-${poster.id}`}
-                  >
-                    <img src={poster.src} alt={poster.alt} />
-                    <span className="poster-lang-pill" lang={poster.lang}>
-                      {poster.label}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-              <figcaption>
-                <span lang="en">{conv.flyerCaption.en}</span>
-                <span lang="hi">{conv.flyerCaption.hi}</span>
-              </figcaption>
-            </figure>
-            <div className="convention-hook-copy">
-              <p className="convention-hook-meta">
-                <span className="convention-hook-badge">{conv.homeHook.badge}</span>
-                <span className="convention-hook-live" aria-hidden="true" />
-                <span>{conv.kicker}</span>
-              </p>
-              <h2 id="convention-hook-title">{conv.title}</h2>
-              <p className="lede" lang="hi">
-                {conv.titleHi}
-              </p>
-              <p>{conv.summary}</p>
-              <aside className="convention-special-note" aria-label={conv.specialNote.label}>
-                <p className="kicker">{conv.specialNote.label}</p>
-                <p>{conv.specialNote.text}</p>
-                <p lang="hi">{conv.specialNote.textHi}</p>
-              </aside>
-              <Link className="btn btn-solid" href={conv.path}>
-                {conv.homeHook.action}
-              </Link>
-            </div>
-          </Reveal>
         </div>
       </section>
 

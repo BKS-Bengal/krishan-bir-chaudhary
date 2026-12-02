@@ -6,7 +6,7 @@ import { absoluteUrl, breadcrumbJsonLd, buildMetadata } from '../../lib/seo';
 import './national-convention.css';
 
 const conv = nationalConvention2026;
-const homeAnnouncementHref = `/#${conv.invitationId}`;
+const homeHref = '/';
 
 export const metadata = buildMetadata({
   title: conv.title,
@@ -71,7 +71,7 @@ export default function NationalConventionPage() {
         <span className="nc-motif nc-motif-tl" aria-hidden="true" />
         <div className="wrap">
           <nav className="nc-breadcrumb" aria-label="Breadcrumb">
-            <Link className="text-link" href={homeAnnouncementHref}>
+            <Link className="text-link" href={homeHref}>
               {page.backHome}
             </Link>
             <ol>
@@ -407,11 +407,11 @@ export default function NationalConventionPage() {
               dialogue in Maharashtra.
             </p>
             <div className="nc-actions" style={{ justifyContent: 'center' }}>
-              <Link className="btn btn-solid" href={homeAnnouncementHref}>
+              <Link className="btn btn-solid" href={homeHref}>
                 {page.closeHome}
               </Link>
-              <Link className="btn btn-line" href="/">
-                {page.breadcrumbHome}
+              <Link className="btn btn-line" href="/gallery">
+                Photo Gallery
               </Link>
             </div>
           </Reveal>

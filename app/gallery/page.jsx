@@ -95,51 +95,17 @@ export default function GalleryPage() {
 
       <section className="band invite-band" id={nationalConvention2026.id} tabIndex={-1}>
         <div className="wrap">
-          <Reveal className="section-head">
+          <Reveal className="note-panel convention-gallery-callout">
             <p className="kicker">{nationalConvention2026.kicker}</p>
             <h2>{nationalConvention2026.title}</h2>
-            <p className="lede">{nationalConvention2026.summary}</p>
-          </Reveal>
-          <aside className="convention-special-note" aria-label={nationalConvention2026.specialNote.label}>
-            <p className="kicker">{nationalConvention2026.specialNote.label}</p>
-            <p>{nationalConvention2026.specialNote.text}</p>
-            <p lang="hi">{nationalConvention2026.specialNote.textHi}</p>
-          </aside>
-          <Reveal as="figure" className="invite-banner invite-banner-pair" delay={40}>
-            <div className="invite-poster-pair">
-              {nationalConvention2026.invitationPosters.map((poster) => (
-                <a
-                  key={poster.id}
-                  className="invite-poster-item"
-                  href={poster.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="poster-lang-pill" lang={poster.lang}>
-                    {poster.label}
-                  </span>
-                  <img src={poster.src} alt={poster.alt} />
-                </a>
-              ))}
-            </div>
-            <figcaption className="invite-flyer-captions">
-              <span lang="en">{nationalConvention2026.flyerCaption.en}</span>
-              <span lang="hi">{nationalConvention2026.flyerCaption.hi}</span>
-            </figcaption>
-          </Reveal>
-          <Reveal delay={60}>
+            <p className="lede" lang="hi">
+              {nationalConvention2026.titleHi}
+            </p>
+            <p>{nationalConvention2026.summary}</p>
             <Link className="btn btn-solid" href={nationalConvention2026.path}>
-              {nationalConvention2026.homeHook.action}
+              Open National Convention 2026 page
             </Link>
           </Reveal>
-          <div className="invite-notes">
-            <Reveal delay={60}>
-              <InvitationNote copy={nationalConvention2026.invitation.hi} lang="hi" />
-            </Reveal>
-            <Reveal delay={100}>
-              <InvitationNote copy={nationalConvention2026.invitation.en} lang="en" />
-            </Reveal>
-          </div>
         </div>
       </section>
 

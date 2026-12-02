@@ -49,6 +49,9 @@ export default function SiteFooter() {
                 </li>
               ))}
               <li>
+                <Link href="/national-convention-2026">National Convention 2026</Link>
+              </li>
+              <li>
                 <Link href="/media">Media</Link>
               </li>
               <li>

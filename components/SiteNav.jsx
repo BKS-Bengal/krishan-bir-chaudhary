@@ -21,8 +21,12 @@ export default function SiteNav() {
     setOpen(false);
   }, [pathname]);
 
+  const isLightTopPage = pathname === '/national-convention-2026';
+
   return (
-    <header className={`site-nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
+    <header
+      className={`site-nav ${scrolled || isLightTopPage ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}
+    >
       <div className="nav-inner">
         <Link className="nav-brand" href="/">
           <span className="nav-brand-en">{profile.name}</span>
