@@ -12,6 +12,12 @@ export const metadata = buildMetadata({
   title: conv.title,
   description: conv.page.metaDescription,
   path: conv.path,
+  image: {
+    url: conv.ogImage,
+    width: 1200,
+    height: 630,
+    alt: 'Approved English and Hindi invitation posters — BKS National Convention 2026 & Dr. Panjabrao Deshmukh Jayanti, 27 December 2026, Maharashtra',
+  },
 });
 
 const crumbs = breadcrumbJsonLd([
