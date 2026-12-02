@@ -6,7 +6,7 @@ import { absoluteUrl, breadcrumbJsonLd, buildMetadata } from '../../lib/seo';
 import './national-convention.css';
 
 const conv = nationalConvention2026;
-const homeAnnouncementHref = `/#${conv.invitationId}`;
+const homeHref = '/';
 
 export const metadata = buildMetadata({
   title: conv.title,
@@ -28,7 +28,7 @@ const eventJsonLd = {
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   eventStatus: 'https://schema.org/EventScheduled',
   description: conv.page.metaDescription,
-  image: absoluteUrl(conv.invitationBanner),
+  image: conv.invitationPosters.map((poster) => absoluteUrl(poster.src)),
   organizer: {
     '@type': 'Organization',
     name: conv.leadership.organizer.name,
@@ -71,7 +71,7 @@ export default function NationalConventionPage() {
         <span className="nc-motif nc-motif-tl" aria-hidden="true" />
         <div className="wrap">
           <nav className="nc-breadcrumb" aria-label="Breadcrumb">
-            <Link className="text-link" href={homeAnnouncementHref}>
+            <Link className="text-link" href={homeHref}>
               {page.backHome}
             </Link>
             <ol>
@@ -107,13 +107,24 @@ export default function NationalConventionPage() {
                 View programme
               </a>
               <a className="btn btn-line" href="#official-poster">
-                View official poster
+                View official posters
               </a>
             </div>
           </div>
-          <figure className="nc-poster-frame">
-            <img src={conv.invitationBanner} alt={conv.invitationAlt} />
-          </figure>
+          <div className="nc-poster-frame nc-poster-pair" aria-label="Official English and Hindi invitation posters">
+            {conv.invitationPosters.map((poster) => (
+              <figure key={poster.id} className="nc-poster-pair-item">
+                <a href={`#official-poster-${poster.id}`}>
+                  <img src={poster.src} alt={poster.alt} />
+                </a>
+                <figcaption>
+                  <span className="nc-poster-lang" lang={poster.lang}>
+                    {poster.label}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -346,18 +357,43 @@ export default function NationalConventionPage() {
         aria-labelledby="nc-poster-title"
       >
         <div className="wrap nc-poster-block">
-          <Reveal>
-            <p className="nc-kicker">Official invitation</p>
+          <Reveal className="nc-section-head">
+            <p className="nc-kicker">Official invitations</p>
             <h2 id="nc-poster-title">
-              The Hindi invitation poster is the authoritative visual reference for this programme.
+              Approved English and Hindi invitation posters for the 2026 National Convention.
             </h2>
+            <p>{conv.flyerCaption.en}</p>
           </Reveal>
-          <Reveal as="figure" className="nc-poster-frame" delay={60}>
-            <img src={conv.invitationBanner} alt={conv.invitationAlt} />
-            <figcaption>
-              <span lang="en">{conv.flyerCaption.en}</span>
-            </figcaption>
-          </Reveal>
+          <div className="nc-poster-gallery">
+            {conv.invitationPosters.map((poster, index) => (
+              <Reveal
+                key={poster.id}
+                as="figure"
+                id={`official-poster-${poster.id}`}
+                className="nc-poster-frame nc-poster-card"
+                delay={index * 80}
+              >
+                <p className="nc-poster-card-head">
+                  <span className="nc-poster-lang" lang={poster.lang}>
+                    {poster.label}
+                  </span>
+                  <a
+                    className="nc-poster-open"
+                    href={poster.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    lang={poster.lang}
+                  >
+                    {poster.openLabel} ↗
+                  </a>
+                </p>
+                <a href={poster.src} target="_blank" rel="noopener noreferrer">
+                  <img src={poster.src} alt={poster.alt} />
+                </a>
+                <figcaption lang={poster.lang}>{poster.caption}</figcaption>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -371,11 +407,11 @@ export default function NationalConventionPage() {
               dialogue in Maharashtra.
             </p>
             <div className="nc-actions" style={{ justifyContent: 'center' }}>
-              <Link className="btn btn-solid" href={homeAnnouncementHref}>
+              <Link className="btn btn-solid" href={homeHref}>
                 {page.closeHome}
               </Link>
-              <Link className="btn btn-line" href="/">
-                {page.breadcrumbHome}
+              <Link className="btn btn-line" href="/gallery">
+                Photo Gallery
               </Link>
             </div>
           </Reveal>
