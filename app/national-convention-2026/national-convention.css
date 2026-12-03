@@ -208,33 +208,41 @@
   background: #f7f9f5;
 }
 
-.nc-poster-pair {
+.nc-poster-featured {
+  width: 100%;
+  max-width: 460px;
+  justify-self: center;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
-  align-items: start;
+  gap: 0.65rem;
 }
 
-.nc-poster-pair-item {
-  margin: 0;
-  display: grid;
-  gap: 0.45rem;
-}
-
-.nc-poster-pair-item a {
+.nc-poster-featured > a {
   display: block;
   overflow: hidden;
   border: 1px solid rgba(18, 23, 20, 0.1);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.nc-poster-pair-item a:hover {
+.nc-poster-featured > a:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(11, 28, 20, 0.14);
+  box-shadow: 0 12px 26px rgba(11, 28, 20, 0.14);
 }
 
-.nc-poster-pair-item figcaption {
-  text-align: center;
+.nc-poster-featured-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.nc-poster-supporting {
+  justify-items: start;
+}
+
+.nc-poster-card-supporting {
+  width: 100%;
+  max-width: 440px;
 }
 
 .nc-poster-lang {
