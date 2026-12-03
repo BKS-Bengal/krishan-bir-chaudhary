@@ -55,6 +55,7 @@ const eventJsonLd = {
 
 export default function NationalConventionPage() {
   const page = conv.page;
+  const [englishPoster, hindiPoster] = conv.invitationPosters;
 
   return (
     <div className="nc-page">
@@ -113,24 +114,28 @@ export default function NationalConventionPage() {
                 View programme
               </a>
               <a className="btn btn-line" href="#official-poster">
-                View official posters
+                Hindi poster
               </a>
             </div>
           </div>
-          <div className="nc-poster-frame nc-poster-pair" aria-label="Official English and Hindi invitation posters">
-            {conv.invitationPosters.map((poster) => (
-              <figure key={poster.id} className="nc-poster-pair-item">
-                <a href={`#official-poster-${poster.id}`}>
-                  <img src={poster.src} alt={poster.alt} />
-                </a>
-                <figcaption>
-                  <span className="nc-poster-lang" lang={poster.lang}>
-                    {poster.label}
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <figure className="nc-poster-frame nc-poster-featured">
+            <a href={englishPoster.src} target="_blank" rel="noopener noreferrer">
+              <img src={englishPoster.src} alt={englishPoster.alt} />
+            </a>
+            <figcaption className="nc-poster-featured-bar">
+              <span className="nc-poster-lang" lang={englishPoster.lang}>
+                {englishPoster.label}
+              </span>
+              <a
+                className="nc-poster-open"
+                href={englishPoster.src}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {englishPoster.openLabel} ↗
+              </a>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -362,44 +367,38 @@ export default function NationalConventionPage() {
         tabIndex={-1}
         aria-labelledby="nc-poster-title"
       >
-        <div className="wrap nc-poster-block">
+        <div className="wrap nc-poster-block nc-poster-supporting">
           <Reveal className="nc-section-head">
-            <p className="nc-kicker">Official invitations</p>
+            <p className="nc-kicker">Hindi invitation poster</p>
             <h2 id="nc-poster-title">
-              Approved English and Hindi invitation posters for the 2026 National Convention.
+              Supporting Hindi version of the official 2026 National Convention invitation poster.
             </h2>
-            <p>{conv.flyerCaption.en}</p>
           </Reveal>
-          <div className="nc-poster-gallery">
-            {conv.invitationPosters.map((poster, index) => (
-              <Reveal
-                key={poster.id}
-                as="figure"
-                id={`official-poster-${poster.id}`}
-                className="nc-poster-frame nc-poster-card"
-                delay={index * 80}
+          <Reveal
+            as="figure"
+            id="official-poster-hi"
+            className="nc-poster-frame nc-poster-card nc-poster-card-supporting"
+            delay={60}
+          >
+            <p className="nc-poster-card-head">
+              <span className="nc-poster-lang" lang={hindiPoster.lang}>
+                {hindiPoster.label}
+              </span>
+              <a
+                className="nc-poster-open"
+                href={hindiPoster.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                lang={hindiPoster.lang}
               >
-                <p className="nc-poster-card-head">
-                  <span className="nc-poster-lang" lang={poster.lang}>
-                    {poster.label}
-                  </span>
-                  <a
-                    className="nc-poster-open"
-                    href={poster.src}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    lang={poster.lang}
-                  >
-                    {poster.openLabel} ↗
-                  </a>
-                </p>
-                <a href={poster.src} target="_blank" rel="noopener noreferrer">
-                  <img src={poster.src} alt={poster.alt} />
-                </a>
-                <figcaption lang={poster.lang}>{poster.caption}</figcaption>
-              </Reveal>
-            ))}
-          </div>
+                {hindiPoster.openLabel} ↗
+              </a>
+            </p>
+            <a href={hindiPoster.src} target="_blank" rel="noopener noreferrer">
+              <img src={hindiPoster.src} alt={hindiPoster.alt} />
+            </a>
+            <figcaption lang={hindiPoster.lang}>{hindiPoster.caption}</figcaption>
+          </Reveal>
         </div>
       </section>
 
