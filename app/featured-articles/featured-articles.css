@@ -1,184 +1,336 @@
 .fa-page {
-  padding-bottom: clamp(48px, 8vw, 96px);
+  --fa-bg: #f4f2ea;
+  --fa-card: #fffefa;
+  --fa-ink: #202923;
+  --fa-muted: #68736d;
+  --fa-forest: #1f4d38;
+  --fa-gold: #b89b4c;
+  --fa-border: #ded8c9;
+  --fa-media: #ece7db;
+  background:
+    radial-gradient(720px 320px at 100% 0%, rgba(184, 155, 76, 0.12), transparent 60%),
+    radial-gradient(640px 280px at 0% 12%, rgba(31, 77, 56, 0.08), transparent 55%),
+    var(--fa-bg);
+  color: var(--fa-ink);
+  min-height: 60vh;
+}
+
+.fa-band {
+  padding: clamp(56px, 8vw, 96px) 0 clamp(64px, 9vw, 108px);
+}
+
+.fa-wrap {
+  width: min(1180px, calc(100% - 40px));
 }
 
 .fa-intro {
-  margin: 0 auto 2rem;
   max-width: 46rem;
+  margin: 0 0 1.75rem;
 }
 
-.fa-intro .lede {
-  margin-top: 0.75rem;
+.fa-kicker {
+  margin: 0 0 0.55rem;
+  color: var(--fa-gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fa-intro h1 {
+  margin: 0 0 0.45rem;
+  color: var(--fa-forest);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.15;
+}
+
+.fa-subtitle {
+  margin: 0 0 0.85rem;
+  color: var(--fa-ink);
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  font-weight: 600;
+}
+
+.fa-intro-copy {
+  margin: 0;
+  color: var(--fa-muted);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  max-width: 40rem;
 }
 
 .fa-lang {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 1.75rem;
+  gap: 0.55rem;
+  margin: 0 0 2rem;
 }
 
 .fa-lang-btn {
-  min-height: 2.25rem;
-  padding: 0.35rem 0.9rem;
-  border: 1px solid var(--stroke);
-  background: #fff;
-  color: var(--ink);
+  min-height: 2.3rem;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--fa-border);
+  border-radius: 999px;
+  background: var(--fa-card);
+  color: var(--fa-ink);
   font-weight: 600;
   font-size: 0.92rem;
   cursor: pointer;
-  border-radius: 6px;
 }
 
 .fa-lang-btn.is-active {
-  border-color: var(--field);
-  background: var(--field);
-  color: #fff;
+  border-color: var(--fa-forest);
+  background: var(--fa-forest);
+  color: #fffefa;
 }
 
-.fa-lang-btn:focus-visible {
-  outline: 2px solid var(--field);
+.fa-lang-btn:focus-visible,
+.fa-read-more:focus-visible,
+.fa-close:focus-visible,
+.fa-pdf:focus-visible {
+  outline: 2px solid var(--fa-forest);
   outline-offset: 2px;
 }
 
-.fa-list {
+.fa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.fa-card {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
-  max-width: 46rem;
-  margin: 0 auto;
+  min-width: 0;
+  border: 1px solid var(--fa-border);
+  border-radius: 14px;
+  background: var(--fa-card);
+  box-shadow: 0 10px 28px rgba(32, 41, 35, 0.05);
+  overflow: hidden;
 }
 
-.fa-block {
-  border: 1px solid var(--stroke);
-  border-radius: 10px;
-  background: #fff;
-  padding: clamp(1rem, 2.5vw, 1.35rem);
-  box-shadow: 0 1px 0 rgba(18, 23, 20, 0.03);
+.fa-card-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 220px;
+  padding: 0.85rem;
+  background:
+    linear-gradient(180deg, rgba(255, 254, 250, 0.35), transparent),
+    var(--fa-media);
+  border-bottom: 1px solid var(--fa-border);
 }
 
-.fa-clipping {
-  margin: 0 0 1.1rem;
-  text-align: center;
-}
-
-.fa-clipping img {
+.fa-card-media img {
   display: block;
   width: 100%;
-  max-width: 40rem;
-  height: auto;
-  margin: 0 auto;
+  height: 100%;
   object-fit: contain;
 }
 
-.fa-headline {
+.fa-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.05rem 1.1rem 1.15rem;
+}
+
+.fa-card-title {
   margin: 0 0 0.55rem;
-  color: var(--field);
+  color: var(--fa-forest);
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.6vw, 1.65rem);
-  line-height: 1.3;
+  font-size: 1.12rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
-.fa-meta {
-  margin: 0 0 1rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.5;
+.fa-card-byline {
+  margin: 0 0 0.35rem;
+  color: var(--fa-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
 }
 
-.fa-toggle {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.4rem;
-  padding: 0.4rem 1rem;
-  border: 1px solid var(--field);
-  border-radius: 6px;
+.fa-card-meta,
+.fa-card-lang {
+  margin: 0;
+  color: var(--fa-muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.fa-card-lang {
+  margin-top: 0.35rem;
+}
+
+.fa-meta-sep {
+  margin: 0 0.35rem;
+  color: var(--fa-gold);
+}
+
+.fa-read-more {
+  margin-top: auto;
+  align-self: flex-start;
+  min-height: 2.35rem;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--fa-forest);
+  border-radius: 999px;
   background: transparent;
-  color: var(--field);
+  color: var(--fa-forest);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   cursor: pointer;
 }
 
-.fa-toggle:hover {
-  background: rgba(31, 77, 56, 0.06);
+.fa-read-more:hover {
+  background: rgba(31, 77, 56, 0.07);
 }
 
-.fa-toggle:focus-visible {
-  outline: 2px solid var(--field);
-  outline-offset: 2px;
+.fa-dialog-root {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  background: rgba(18, 28, 22, 0.52);
 }
 
-.fa-expanded {
-  margin-top: 1.15rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--stroke);
-}
-
-.fa-expanded-head {
+.fa-dialog {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  width: min(820px, 100%);
+  max-height: min(92vh, 960px);
+  border: 1px solid var(--fa-border);
+  border-radius: 16px;
+  background: var(--fa-card);
+  box-shadow: 0 24px 60px rgba(18, 28, 22, 0.28);
+  overflow: hidden;
+}
+
+.fa-dialog-toolbar {
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem 1rem;
-  margin-bottom: 0.85rem;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--fa-border);
+  background: #f8f5ec;
 }
 
-.fa-ocr-heading {
-  margin: 0;
-  color: var(--ink);
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.fa-pdf {
+.fa-pdf,
+.fa-close {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  min-height: 2rem;
-  padding: 0.25rem 0.65rem;
-  border: 1px solid var(--stroke);
-  border-radius: 5px;
-  background: #fff;
-  color: var(--field);
-  font-size: 0.85rem;
-  font-weight: 650;
+  min-height: 2.15rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
   text-decoration: none;
-  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fa-pdf {
+  border: 1px solid var(--fa-border);
+  background: #fffefa;
+  color: var(--fa-forest);
 }
 
 .fa-pdf:hover {
-  border-color: var(--field);
+  border-color: var(--fa-forest);
   background: rgba(31, 77, 56, 0.05);
 }
 
 .fa-pdf-icon {
   width: 1rem;
   height: 1rem;
-  flex: 0 0 auto;
+}
+
+.fa-close {
+  border: 1px solid var(--fa-forest);
+  background: var(--fa-forest);
+  color: #fffefa;
+}
+
+.fa-close:hover {
+  filter: brightness(1.05);
+}
+
+.fa-dialog-scroll {
+  overflow: auto;
+  padding: 1.1rem 1.15rem 1.4rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fa-dialog-media {
+  margin: 0 0 1.15rem;
+  padding: 0.85rem;
+  border: 1px solid var(--fa-border);
+  border-radius: 12px;
+  background: var(--fa-media);
+  text-align: center;
+}
+
+.fa-dialog-media img {
+  display: block;
+  width: 100%;
+  max-width: 44rem;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.fa-dialog-header {
+  margin: 0 0 0.85rem;
+}
+
+.fa-dialog-header h2 {
+  margin: 0 0 0.45rem;
+  color: var(--fa-forest);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.fa-dialog-byline {
+  margin: 0 0 0.35rem;
+  color: var(--fa-ink);
+  font-weight: 600;
+}
+
+.fa-dialog-meta {
+  margin: 0;
+  color: var(--fa-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
 }
 
 .fa-note {
-  margin: 0 0 0.85rem;
-  color: var(--muted);
+  margin: 0 0 0.95rem;
+  color: var(--fa-muted);
   font-size: 0.88rem;
 }
 
 .fa-body {
-  color: var(--ink);
-  font-size: 1.02rem;
-  line-height: 1.7;
+  color: var(--fa-ink);
+  font-size: 1.03rem;
+  line-height: 1.75;
   overflow-wrap: anywhere;
 }
 
 .fa-body[lang='hi'] {
   font-family: var(--font-hi), var(--font-body);
-  line-height: 1.85;
+  line-height: 1.9;
 }
 
 .fa-body[lang='bn'] {
   font-family: var(--font-bn), var(--font-body);
-  line-height: 1.85;
+  line-height: 1.9;
 }
 
 .fa-body p {
@@ -187,38 +339,80 @@
 
 .fa-body p.is-heading {
   margin-top: 1.2rem;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.5rem;
+  color: var(--fa-forest);
   font-weight: 700;
-  color: var(--field-deep);
 }
 
 .fa-bio {
   margin: 1rem 0 0;
-  color: var(--muted);
+  color: var(--fa-muted);
   font-size: 0.95rem;
 }
 
-.fa-show-less {
-  margin-top: 1.1rem;
+@media (min-width: 1100px) {
+  .fa-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .fa-expanded {
-    transition: none;
+@media (min-width: 1400px) {
+  .fa-wrap {
+    width: min(1280px, calc(100% - 48px));
+  }
+
+  .fa-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .fa-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
-  .fa-list {
-    gap: 1.35rem;
+  .fa-wrap {
+    width: calc(100% - 28px);
   }
 
-  .fa-block {
-    border-radius: 8px;
-    padding: 0.9rem;
+  .fa-grid {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
   }
 
-  .fa-expanded-head {
-    align-items: flex-start;
+  .fa-card-media {
+    height: 200px;
+  }
+
+  .fa-dialog-root {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .fa-dialog {
+    width: 100%;
+    max-height: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .fa-dialog-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-card,
+  .fa-dialog,
+  .fa-lang-btn,
+  .fa-read-more,
+  .fa-close,
+  .fa-pdf {
+    transition: none !important;
   }
 }
