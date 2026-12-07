@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { featuredArticles, featuredArticlesUi } from '../../lib/featured-articles';
 
 const LOCALE_ORDER = [
@@ -29,26 +29,78 @@ function PdfIcon() {
   );
 }
 
+function originalLanguageLabel(code, ui) {
+  if (code === 'hi') return ui.langHi;
+  if (code === 'bn') return ui.langBn;
+  return ui.langEn;
+}
+
 export default function FeaturedArticlesClient() {
   const [locale, setLocale] = useState('en');
-  const [expanded, setExpanded] = useState(() => ({}));
-  const ui = featuredArticlesUi[locale] || featuredArticlesUi.en;
-
+  const [activeId, setActiveId] = useState(null);
+  const triggerRef = useRef(null);
+  const closeRef = useRef(null);
+  const dialogTitleId = useId();
   const articles = useMemo(() => featuredArticles, []);
+  const ui = featuredArticlesUi[locale] || featuredArticlesUi.en;
+  const activeArticle = useMemo(
+    () => articles.find((article) => article.id === activeId) || null,
+    [activeId, articles],
+  );
 
-  const toggle = (id) => {
-    setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
+  const openArticle = (id, buttonEl) => {
+    triggerRef.current = buttonEl || null;
+    setActiveId(id);
   };
+
+  const closeArticle = () => {
+    setActiveId(null);
+  };
+
+  useEffect(() => {
+    if (!activeArticle) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeArticle();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    const focusTimer = window.setTimeout(() => {
+      closeRef.current?.focus();
+    }, 0);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      window.clearTimeout(focusTimer);
+    };
+  }, [activeArticle]);
+
+  useEffect(() => {
+    if (activeArticle) return undefined;
+    const button = triggerRef.current;
+    if (button && typeof button.focus === 'function') {
+      button.focus();
+    }
+    return undefined;
+  }, [activeArticle]);
 
   return (
     <div className="fa-page">
-      <section className="band">
-        <div className="wrap">
-          <div className="fa-intro">
-            <p className="kicker">Archive</p>
+      <section className="fa-band">
+        <div className="wrap fa-wrap">
+          <header className="fa-intro">
+            <p className="fa-kicker">Archive</p>
             <h1>{ui.pageTitle}</h1>
-            <p className="lede">{ui.pageSubtitle}</p>
-          </div>
+            <p className="fa-subtitle">{ui.pageSubtitle}</p>
+            <p className="fa-intro-copy">{ui.pageIntro}</p>
+          </header>
 
           <div className="fa-lang" role="group" aria-label={ui.langGroup}>
             {LOCALE_ORDER.map(({ code, label }) => {
@@ -67,104 +119,157 @@ export default function FeaturedArticlesClient() {
             })}
           </div>
 
-          <div className="fa-list">
+          <div className="fa-grid">
             {articles.map((article, index) => {
-              const isOpen = Boolean(expanded[article.id]);
-              const panelId = `fa-panel-${article.id}`;
               const headline = article.headlines[locale] || article.headlines.original;
-              const body = article.bodies[locale] || article.bodies.original;
-              const isOriginalLocale = locale === article.originalLanguage;
-              const metaParts = [
-                article.author,
-                article.publication,
-                article.dateVerified && article.date ? article.date : ui.undated,
-              ].filter(Boolean);
+              const dateLabel =
+                article.dateVerified && article.date ? article.date : ui.undated;
+              const languageLabel = originalLanguageLabel(article.originalLanguage, ui);
 
               return (
-                <article key={article.id} className="fa-block" id={article.id}>
-                  <figure className="fa-clipping">
+                <article key={article.id} className="fa-card" id={article.id}>
+                  <div className="fa-card-media">
                     <img
                       src={article.image}
                       alt={article.imageAlt}
-                      loading={index === 0 ? 'eager' : 'lazy'}
+                      loading={index < 3 ? 'eager' : 'lazy'}
                       decoding="async"
                     />
-                  </figure>
+                  </div>
 
-                  <h2 className="fa-headline" lang={locale}>
-                    {headline}
-                  </h2>
-                  <p className="fa-meta">{metaParts.join(' · ')}</p>
-
-                  {!isOpen ? (
+                  <div className="fa-card-body">
+                    <h2 className="fa-card-title" lang={locale}>
+                      {headline}
+                    </h2>
+                    <p className="fa-card-byline">{article.author}</p>
+                    <p className="fa-card-meta">
+                      <span>{article.publication}</span>
+                      <span className="fa-meta-sep" aria-hidden="true">
+                        ·
+                      </span>
+                      <span>{dateLabel}</span>
+                    </p>
+                    <p className="fa-card-lang">
+                      {ui.originalLanguage}: {languageLabel}
+                    </p>
                     <button
                       type="button"
-                      className="fa-toggle"
-                      aria-expanded="false"
-                      aria-controls={panelId}
-                      onClick={() => toggle(article.id)}
+                      className="fa-read-more"
+                      aria-haspopup="dialog"
+                      onClick={(event) => openArticle(article.id, event.currentTarget)}
                     >
                       {ui.readMore}
                     </button>
-                  ) : null}
-
-                  {isOpen ? (
-                    <div className="fa-expanded" id={panelId}>
-                      <div className="fa-expanded-head">
-                        <h3 className="fa-ocr-heading">{ui.ocrHeading}</h3>
-                        <a
-                          className="fa-pdf"
-                          href={article.pdf}
-                          download={article.pdfFilename}
-                          type="application/pdf"
-                        >
-                          <PdfIcon />
-                          {ui.downloadPdf}
-                        </a>
-                      </div>
-
-                      <p className="fa-note">
-                        {isOriginalLocale ? ui.originalNote : ui.translationNote}
-                      </p>
-
-                      <div className="fa-body" lang={locale}>
-                        {body.map((paragraph, i) => {
-                          const heading = looksLikeHeading(paragraph, article.originalLanguage);
-                          return (
-                            <p
-                              key={`${article.id}-${locale}-${i}`}
-                              className={heading ? 'is-heading' : undefined}
-                            >
-                              {paragraph}
-                            </p>
-                          );
-                        })}
-                        {article.authorBio ? (
-                          <p className="fa-bio">
-                            <em>{article.authorBio}</em>
-                          </p>
-                        ) : null}
-                      </div>
-
-                      <div className="fa-show-less">
-                        <button
-                          type="button"
-                          className="fa-toggle"
-                          aria-expanded="true"
-                          aria-controls={panelId}
-                          onClick={() => toggle(article.id)}
-                        >
-                          {ui.showLess}
-                        </button>
-                      </div>
-                    </div>
-                  ) : null}
+                  </div>
                 </article>
               );
             })}
           </div>
         </div>
       </section>
+
+      {activeArticle ? (
+        <div
+          className="fa-dialog-root"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) closeArticle();
+          }}
+        >
+          <div
+            className="fa-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={dialogTitleId}
+          >
+            <div className="fa-dialog-toolbar">
+              <a
+                className="fa-pdf"
+                href={activeArticle.pdf}
+                download={activeArticle.pdfFilename}
+                type="application/pdf"
+              >
+                <PdfIcon />
+                {ui.downloadPdf}
+              </a>
+              <button
+                ref={closeRef}
+                type="button"
+                className="fa-close"
+                onClick={closeArticle}
+              >
+                {ui.close}
+              </button>
+            </div>
+
+            <div className="fa-dialog-scroll">
+              <figure className="fa-dialog-media">
+                <img
+                  src={activeArticle.image}
+                  alt={activeArticle.imageAlt}
+                  loading="eager"
+                  decoding="async"
+                />
+              </figure>
+
+              <header className="fa-dialog-header">
+                <h2 id={dialogTitleId} lang={locale}>
+                  {activeArticle.headlines[locale] || activeArticle.headlines.original}
+                </h2>
+                <p className="fa-dialog-byline">{activeArticle.author}</p>
+                <p className="fa-dialog-meta">
+                  <span>{activeArticle.publication}</span>
+                  <span className="fa-meta-sep" aria-hidden="true">
+                    ·
+                  </span>
+                  <span>
+                    {activeArticle.dateVerified && activeArticle.date
+                      ? activeArticle.date
+                      : ui.undated}
+                  </span>
+                  <span className="fa-meta-sep" aria-hidden="true">
+                    ·
+                  </span>
+                  <span>
+                    {ui.originalLanguage}:{' '}
+                    {originalLanguageLabel(activeArticle.originalLanguage, ui)}
+                  </span>
+                </p>
+              </header>
+
+              <p className="fa-note">
+                {locale === activeArticle.originalLanguage
+                  ? ui.originalNote
+                  : ui.translationNote}
+              </p>
+
+              <div className="fa-body" lang={locale}>
+                {(activeArticle.bodies[locale] || activeArticle.bodies.original).map(
+                  (paragraph, i) => {
+                    const heading = looksLikeHeading(
+                      paragraph,
+                      activeArticle.originalLanguage,
+                    );
+                    return (
+                      <p
+                        key={`${activeArticle.id}-${locale}-${i}`}
+                        className={heading ? 'is-heading' : undefined}
+                      >
+                        {paragraph}
+                      </p>
+                    );
+                  },
+                )}
+                {activeArticle.authorBio ? (
+                  <p className="fa-bio">
+                    <em>{activeArticle.authorBio}</em>
+                  </p>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

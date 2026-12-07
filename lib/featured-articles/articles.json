@@ -11,33 +11,51 @@
       "originalNote": "Original published text (OCR).",
       "authorLabel": "Author",
       "undated": "Publication date not stated on clipping",
-      "langGroup": "Article language"
+      "langGroup": "Article language",
+      "pageIntro": "A curated archive of Krishan Bir Chaudhary’s newspaper articles, opinion columns and published writings.",
+      "close": "Close",
+      "originalLanguage": "Original language",
+      "langEn": "English",
+      "langHi": "Hindi",
+      "langBn": "Bengali"
     },
     "hi": {
       "pageTitle": "विशेष लेख",
       "pageSubtitle": "लेख, पत्रिकाएँ और प्रकाशित रचनाएँ",
       "readMore": "और पढ़ें",
       "showLess": "कम दिखाएँ",
-      "downloadPdf": "PDF डाउनलोड",
+      "downloadPdf": "PDF डाउनलोड करें",
       "ocrHeading": "पूर्ण पाठ",
       "translationNote": "मूल प्रकाशित पाठ का अनुवाद।",
       "originalNote": "मूल प्रकाशित पाठ (OCR)।",
       "authorLabel": "लेखक",
       "undated": "क्लिपिंग पर प्रकाशन तिथि अंकित नहीं",
-      "langGroup": "लेख की भाषा"
+      "langGroup": "लेख की भाषा",
+      "pageIntro": "कृष्ण बीर चौधरी के समाचार-पत्र लेखों, मत-स्तंभों और प्रकाशित रचनाओं का संकलित संग्रह।",
+      "close": "बंद करें",
+      "originalLanguage": "मूल भाषा",
+      "langEn": "अंग्रेज़ी",
+      "langHi": "हिन्दी",
+      "langBn": "বাংলা"
     },
     "bn": {
       "pageTitle": "নির্বাচিত প্রবন্ধ",
       "pageSubtitle": "প্রবন্ধ, পত্রিকা ও প্রকাশিত রচনা",
       "readMore": "আরও পড়ুন",
       "showLess": "কম দেখান",
-      "downloadPdf": "PDF ডাউনলোড",
+      "downloadPdf": "PDF ডাউনলোড করুন",
       "ocrHeading": "সম্পূর্ণ পাঠ",
       "translationNote": "মূল প্রকাশিত পাঠের অনুবাদ।",
       "originalNote": "মূল প্রকাশিত পাঠ (OCR)।",
       "authorLabel": "লেখক",
       "undated": "ক্লিপিংয়ে প্রকাশের তারিখ নেই",
-      "langGroup": "প্রবন্ধের ভাষা"
+      "langGroup": "প্রবন্ধের ভাষা",
+      "pageIntro": "কৃষ্ণ বীর চৌধুরীর সংবাদপত্রের প্রবন্ধ, মতামত কলাম ও প্রকাশিত রচনার একটি সংকলিত আর্কাইভ।",
+      "close": "বন্ধ করুন",
+      "originalLanguage": "মূল ভাষা",
+      "langEn": "ইংরেজি",
+      "langHi": "হিন্দি",
+      "langBn": "বাংলা"
     }
   },
   "articles": [
