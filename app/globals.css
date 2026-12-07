@@ -13,6 +13,7 @@
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Karla', system-ui, sans-serif;
   --font-hi: 'Noto Sans Devanagari', 'Karla', sans-serif;
+  --font-bn: 'Noto Sans Bengali', 'Karla', sans-serif;
   --nav-h: 76px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
