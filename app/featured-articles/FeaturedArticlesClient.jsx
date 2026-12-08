@@ -1,6 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import {
+  GLOBAL_AGRICULTURE_FEATURE,
+  getGlobalAgricultureLocale,
+} from '../../lib/articles/global-agriculture-imported-fruits';
 import { featuredArticles, featuredArticlesUi } from '../../lib/featured-articles';
 
 const LOCALE_ORDER = [
@@ -33,6 +38,58 @@ function originalLanguageLabel(code, ui) {
   if (code === 'hi') return ui.langHi;
   if (code === 'bn') return ui.langBn;
   return ui.langEn;
+}
+
+function GlobalAgricultureSpotlight({ locale }) {
+  const feature = GLOBAL_AGRICULTURE_FEATURE;
+  const copy = getGlobalAgricultureLocale(locale);
+
+  return (
+    <article className="ga-spotlight" aria-labelledby="ga-spotlight-title">
+      <figure className="ga-spotlight-media">
+        <img
+          src={feature.image}
+          alt={copy.imageAlt}
+          width={feature.imageWidth}
+          height={feature.imageHeight}
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption>{copy.imageCaption}</figcaption>
+      </figure>
+      <div className="ga-spotlight-copy">
+        <p className="ga-spotlight-kicker">{copy.category}</p>
+        <h2 id="ga-spotlight-title" className="ga-spotlight-title">
+          {copy.headline}
+        </h2>
+        <p className="ga-spotlight-meta">
+          <span>{feature.publisher}</span>
+          <span className="fa-meta-sep" aria-hidden="true">
+            ·
+          </span>
+          <span>{feature.section}</span>
+          <span className="fa-meta-sep" aria-hidden="true">
+            ·
+          </span>
+          <time dateTime={feature.dateIso}>{feature.date}</time>
+        </p>
+        <p className="ga-spotlight-summary">{copy.summary}</p>
+        <div className="ga-spotlight-actions">
+          <Link className="ga-cta ga-cta-primary" href={feature.path}>
+            {copy.readFull}
+          </Link>
+          <a
+            className="ga-cta ga-cta-secondary"
+            href={feature.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.readOriginal}
+          </a>
+        </div>
+      </div>
+    </article>
+  );
 }
 
 export default function FeaturedArticlesClient() {
@@ -118,6 +175,8 @@ export default function FeaturedArticlesClient() {
               );
             })}
           </div>
+
+          <GlobalAgricultureSpotlight locale={locale} />
 
           <div className="fa-grid">
             {articles.map((article, index) => {
