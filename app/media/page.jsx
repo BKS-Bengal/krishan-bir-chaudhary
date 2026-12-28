@@ -1,4 +1,5 @@
 import Reveal from '../../components/Reveal';
+import { ConventionMediaFeature } from '../../components/ConventionFeature';
 import {
   ddKisanFakeInputsVideo,
   featuredMedia,
@@ -36,6 +37,8 @@ export default function MediaPage() {
           </p>
         </div>
       </section>
+
+      <ConventionMediaFeature />
 
       <section className="band" id={ddKisanFakeInputsVideo.id}>
         <div className="wrap">

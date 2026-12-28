@@ -1,5 +1,6 @@
 ﻿import Link from 'next/link';
 import Reveal from '../components/Reveal';
+import { ConventionHomeFeature } from '../components/ConventionFeature';
 import {
   contact,
   gallery,
@@ -32,16 +33,6 @@ export default function HomePage() {
         </div>
 
         <div className="hero-content wrap">
-          <Link
-            className="invite-blink-tab animate-rise"
-            href={conv.path}
-          >
-            <span className="invite-blink-dot" aria-hidden="true" />
-            <span className="invite-blink-label">{conv.homeHook.badge}</span>
-            <span className="invite-blink-meta">
-              {conv.kicker} · National Convention 2026
-            </span>
-          </Link>
           <p className="hero-kicker animate-rise delay-1">{profile.nameHi}</p>
           <p className="hero-brand animate-rise delay-1">{profile.name}</p>
           <h1 className="animate-rise delay-2">{profile.brandLine}</h1>
@@ -72,6 +63,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <ConventionHomeFeature />
 
       <section className="band intro-band">
         <div className="wrap split portrait-split">
