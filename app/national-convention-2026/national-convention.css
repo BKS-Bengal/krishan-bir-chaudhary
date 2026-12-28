@@ -25,15 +25,15 @@
 
 .nc-page a:focus-visible,
 .nc-page video:focus-visible {
-  outline: 3px solid var(--nc-grain);
+  outline: 3px solid var(--nc-field);
   outline-offset: 3px;
 }
 
 .nc-breadcrumb {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.25rem;
   justify-items: start;
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.6rem;
 }
 
 .nc-breadcrumb ol {
@@ -52,6 +52,20 @@
 .nc-breadcrumb a {
   color: var(--nc-field);
   text-decoration: none;
+}
+
+.nc-breadcrumb ol a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.4rem;
+  margin-inline-start: -0.4rem;
+}
+
+.nc-page .nc-breadcrumb ol a:focus-visible {
+  outline-offset: -3px;
 }
 
 .nc-breadcrumb a:hover {
@@ -101,7 +115,7 @@
 
 .nc-kicker {
   margin: 0 0 0.7rem;
-  color: #7d6626;
+  color: #6b571f;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -555,10 +569,19 @@
 }
 
 .nc-poster-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.5rem;
+  margin-block: -6px;
   color: var(--nc-field);
   font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
+}
+
+.nc-page .nc-poster-open:focus-visible {
+  outline-offset: -3px;
 }
 
 .nc-poster-open:hover {

@@ -11,12 +11,13 @@
 
 .cf-home a:focus-visible,
 .cf-media a:focus-visible {
-  outline: 3px solid var(--grain-soft);
+  outline: 3px solid var(--field);
   outline-offset: 3px;
 }
 
-.cf-media a:focus-visible {
-  outline-color: var(--grain);
+/* The banner CTA sits on a dark surface. */
+.cf-banner a:focus-visible {
+  outline-color: var(--grain-soft);
 }
 
 .cf-banner {
@@ -217,7 +218,7 @@
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .cf-banner {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   }
@@ -244,7 +245,7 @@
   }
 }
 
-@media (min-width: 900px) and (max-width: 1199px) {
+@media (min-width: 1024px) and (max-width: 1199px) {
   .cf-banner {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
