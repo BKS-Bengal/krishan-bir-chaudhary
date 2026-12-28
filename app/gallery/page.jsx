@@ -103,7 +103,7 @@ export default function GalleryPage() {
             </p>
             <p>{nationalConvention2026.summary}</p>
             <Link className="btn btn-solid" href={nationalConvention2026.path}>
-              Open National Convention 2026 page
+              View Event Report →
             </Link>
           </Reveal>
         </div>
