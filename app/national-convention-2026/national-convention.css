@@ -288,6 +288,52 @@
   line-height: 1.6;
 }
 
+.nc-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-person {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--stroke);
+  border-top: 3px solid var(--nc-grain);
+}
+
+.nc-person img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--nc-mist);
+}
+
+.nc-person-copy {
+  padding: 0.9rem;
+}
+
+.nc-person h3 {
+  margin: 0;
+  color: var(--nc-deep);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 560;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.nc-person p {
+  margin: 0.4rem 0 0;
+  color: var(--nc-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
 .nc-record {
   display: grid;
   margin: 0;
@@ -624,6 +670,10 @@
 }
 
 @media (min-width: 768px) {
+  .nc-people {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .nc-states {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -655,6 +705,10 @@
 }
 
 @media (min-width: 960px) {
+  .nc-people {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
   .nc-hero-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 2.8rem;

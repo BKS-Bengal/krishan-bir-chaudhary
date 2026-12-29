@@ -61,10 +61,11 @@ const reportJsonLd = {
   ],
 };
 
-function Photo({ photo, className, eager = false }) {
+function Photo({ photo, className, style, eager = false }) {
   return (
     <img
       className={className}
+      style={style}
       src={photo.src}
       alt={photo.alt}
       width={photo.width}
@@ -143,6 +144,29 @@ export default function NationalConventionPage() {
               ))}
             </ul>
           </Reveal>
+        </div>
+      </section>
+
+      <section className="nc-section nc-section-alt" aria-labelledby="nc-people-title">
+        <div className="wrap">
+          <Reveal className="nc-section-head">
+            <p className="nc-kicker">At the podium</p>
+            <h2 id="nc-people-title">Dignitaries and Representatives</h2>
+          </Reveal>
+          <ul className="nc-people">
+            {report.participants.map((person) => (
+              <li key={person.photoId} className="nc-person">
+                <Photo
+                  photo={person.photo}
+                  style={person.focus ? { objectPosition: person.focus } : undefined}
+                />
+                <div className="nc-person-copy">
+                  <h3>{person.name}</h3>
+                  {person.role ? <p>{person.role}</p> : null}
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
