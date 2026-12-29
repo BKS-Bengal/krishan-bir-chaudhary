@@ -125,9 +125,10 @@ export default function NationalConventionPage() {
               </a>
             </div>
           </div>
-          <div className="nc-photo-frame">
+          <figure className="nc-photo-frame nc-hero-photo">
             <Photo photo={report.bannerPhoto} eager />
-          </div>
+            <figcaption>{report.heroCaption}</figcaption>
+          </figure>
         </div>
       </section>
 

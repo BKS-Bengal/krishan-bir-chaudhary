@@ -213,6 +213,18 @@
   height: auto;
 }
 
+.nc-hero-photo {
+  margin: 0;
+}
+
+.nc-hero-photo figcaption {
+  margin: 0;
+  padding: 0.85rem 1rem 1rem;
+  color: var(--nc-ink);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
 .nc-attendance {
   padding: 0 0 1rem;
 }
