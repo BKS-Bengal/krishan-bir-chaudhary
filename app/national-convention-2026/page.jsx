@@ -157,12 +157,10 @@ export default function NationalConventionPage() {
           <ul className="nc-people">
             {report.participants.map((person) => (
               <li key={person.photoId} className="nc-person">
-                {person.photo ? (
-                  <Photo
-                    photo={person.photo}
-                    style={person.focus ? { objectPosition: person.focus } : undefined}
-                  />
-                ) : null}
+                <Photo
+                  photo={person.photo}
+                  style={person.focus ? { objectPosition: person.focus } : undefined}
+                />
                 <div className="nc-person-copy">
                   <h3>{person.name}</h3>
                   {person.role ? <p>{person.role}</p> : null}
